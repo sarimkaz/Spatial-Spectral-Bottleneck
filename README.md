@@ -207,4 +207,3 @@ The attached Colab notebook (`PyTorch 2.10.0+cu128`, CUDA GPU) is organized into
 12. S. Sagawa et al., *"Distributionally robust neural networks for group shifts,"* Proc. ICLR, 2020.
 13. M. Arjovsky et al., *"Invariant risk minimization,"* arXiv:1907.02893, 2019.
 ```[cite: 1, 2, 3, 4, 5, 6]
-
