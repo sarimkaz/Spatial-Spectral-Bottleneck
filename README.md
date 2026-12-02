@@ -208,29 +208,3 @@ The attached Colab notebook (`PyTorch 2.10.0+cu128`, CUDA GPU) is organized into
 13. M. Arjovsky et al., *"Invariant risk minimization,"* arXiv:1907.02893, 2019.
 ```[cite: 1, 2, 3, 4, 5, 6]
 
----
-
-### 3. Short Description for LinkedIn (Under 2,000 Words Including Spaces)
-
-```text
-Excited to share our research and PyTorch experimentation project, "The Spatial Spectral Bottleneck: How Local Attention Constraints Amplify Color Shortcuts in Convolutional Neural Networks," co-authored with Sarim Kazmi, Aditya Jhamnani, Gunjan Gyanchandani, and Hemang Ganjsinghani in the Department of Artificial Intelligence and Data Science at Thadomal Shahani College of Engineering, University of Mumbai.
-
-Why This Matters:
-Convolutional Neural Networks (CNNs) often take shortcuts—relying on spurious correlations like background color or low-level cues rather than genuine object features. A model can look great on training data while failing when distribution shifts break those shortcuts at test time. A common fix is spatial attention regularization that penalizes border activations to keep focus on object regions. Our work tests whether spatial border masking alone actually fixes color shortcut learning.
-
-What We Built & Tested:
-We ran a controlled four-model ablation on Colored CIFAR-10 (50,000 training images and 10,000 out-of-distribution test images across 10 classes with rotated class-color mappings at test time), using a shared CNN architecture, Adam optimizer, fixed seed (42), and 71 epochs of training:
-1. Baseline CNN: Standard cross-entropy loss with no spatial or spectral constraints.
-2. Spatial-only CNN: Adds an 8x8 spatial attention penalty on conv2 feature maps (penalizing the outer 1-pixel border while allowing the inner 6x6 region).
-3. Spectral-only CNN: Adds a temperature-scaled (T = 2.0) KL divergence color-invariance loss over RGB channel-shuffled inputs so predictions stay consistent across color permutations.
-4. Synergistic CNN: Combines both the spatial attention penalty and KL color-invariance loss.
-
-Key Findings:
-- Spatial masking alone can backfire ("The Spatial-Spectral Bottleneck"): Penalizing border activations reduced border activation from 0.136 to 0.059, confirming the mask worked mechanically—yet OOD accuracy dropped from 43.36% (baseline) to 36.48% (-6.88 percentage points) and color confusion rose from 26.19% to 30.29%.
-- Spatial and spectral pathways are coupled: Blocking border attention nudged the model to lean more heavily on spectral/color signals rather than ignoring color shortcuts.
-- Spectral invariance drives major OOD gains: The spectral-only model reached 59.30% OOD accuracy (+15.94 percentage points over baseline) and lowered color confusion to 6.71%, while the synergistic dual-constraint model achieved 56.62% OOD accuracy (+13.26 percentage points) and 6.86% color confusion (-19.33 percentage points).
-
-The project also includes PyTorch implementations for color-bias injection, spatial and KL losses, evaluation helpers, and GradCAM visualizations. Looking forward to extending this line of work to higher-resolution datasets, Vision Transformers, and real-world distribution-shift benchmarks.
-
-#MachineLearning #DeepLearning #ComputerVision #PyTorch #OutOfDistribution #RobustAI #CNN #Research
-```[cite: 1, 2, 3, 4, 5, 6]
